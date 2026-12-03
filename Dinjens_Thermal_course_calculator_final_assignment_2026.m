@@ -11,7 +11,7 @@ orbits= 15; % number of orbit until repeatable temperatures are reached
 % node  7 = Instrument internal
 % node  8 = Space node
 
-%initialisaton of variable (most of not really necessary)
+% initialisaton of variable (most of not really necessary)
 %
 F=zeros(nodes);            % viewfactor matrix
 B=zeros(nodes);            % Gebhart matrix

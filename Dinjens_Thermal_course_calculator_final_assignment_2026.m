@@ -3,7 +3,7 @@
 % now used for Inholland satellite example
 
 nodes = 8;  % number of nodes
-orbits= 15; % number of orbit until repeatable temperatures are reached
+orbits= 20; % number of orbit until repeatable temperatures are reached
 
 % node  1 = External surface
 %       :
@@ -155,30 +155,37 @@ epsi(7)=0.15;
 %          |   Second is percentage of this first material
 %          |   |   | Last number is second material (remainder of area)
 %          V   V   V
-select = [ 1, 100, 16;  % Zenith side = solar cells. Do not change this one!
-          16, 100, 13;  % Nadir side:  select this material
-          16, 100, 13;  % Flight side: select this material
-          16, 100, 13;  % Tail side:   select this material
-          16, 100, 13;  % Cold side:   select this material
-          16, 100, 13]; % Sun side:    select this material
-%
+% select = [ 1, 100, 16;  % Zenith side = solar cells. Do not change this one!
+%           16, 100, 13;  % Nadir side:  select this material
+%           11, 100, 13;  % Flight side: select this material
+%           16, 100, 13;  % Tail side:   select this material
+%           20, 100, 13;  % Cold side:   select this material
+%           13, 80, 20]; % Sun side:    select this material
+select = [ 1, 100, 16;   % Zenith = solar cells (unchanged)
+    21,  70, 19;   % Nadir:  70% Silver Teflon foil + 30% Kapton ITO foil
+    11,  70, 13;   % Flight: 70% Teflon foil + 30% Surtec650
+    3,  40,  7;   % Tail:   40% Aluminium VDA + 60% Silver
+    5,  80,  7;   % Cold:   80% Copper + 20% Silver
+    3,  30,  7];  % Sun:    30% Aluminium VDA + 70% Silver
+
+
 % fill also in the thermal conduction from instrument to the cold side
 % (this can help adjust the instrument temperature)
 % (the lower this strap coupling, the warmer the instrument becomes
-Cstrap = 1.0;  % Copper strap conduction in W/K
+Cstrap = 0.05;  % Copper strap conduction in W/K
 % and the Cpanel = panel-to-panel conduction
 % (should be the same as in the first assignment, adjust)
 Cpanel = 0.40; % in W/K
 % 0.10 W/K is added here to take into account the conduction of the frame
 %
-%inital temperatures (K) of the nodes
+% initial temperatures (K) of the nodes
 % you can adjust these to reach repeatibility faster
-T_initial(1)= 285;    % satellite  zenith side start temperature
-T_initial(2)= 293;    % satellite  nadir side  start temperature
-T_initial(3)= 293;    % satellite  flight side start temperature
+T_initial(1)= 274.5;    % satellite  zenith side start temperature
+T_initial(2)= 271.5;    % satellite  nadir side  start temperature
+T_initial(3)= 269;    % satellite  flight side start temperature
 T_initial(4)= 280;    % satellite  tail sides  start temperature
 T_initial(5)= 275;    % satellite  cold side   start temperature
-T_initial(6)= 306;    % satellite  sun side    start temperature
+T_initial(6)= 281;    % satellite  sun side    start temperature
 T_initial(7)= 293.15; % instrument             start temperature
 %
 % you can also change the number of orbits (at the top) if you need more
